@@ -2,7 +2,19 @@ import { useState } from 'react';
 import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { ImageWithFallback } from '../components/figma/ImageWithFallback';
-import { ExternalLink, Github, QrCode, ScanFace, ShieldAlert, Calendar, ArrowRight, ChevronDown, ChevronUp, Rocket } from 'lucide-react';
+import {
+  ExternalLink,
+  Github,
+  QrCode,
+  ScanFace,
+  ShieldAlert,
+  Calendar,
+  ArrowRight,
+  ChevronDown,
+  ChevronUp,
+  Rocket,
+  GitPullRequest,
+} from 'lucide-react';
 import Billreminder from '@/assets/Bill_reminder.png'; 
 import College_portal from '@/assets/College_portal.png'; 
 import ExpiCal from '@/assets/ExpiCal.png'; 
@@ -14,6 +26,33 @@ import Video_to_text from '@/assets/Video_to_text.png';
 
 export function ProjectsPage() {
   const [showPersonal, setShowPersonal] = useState(false);
+
+  const openSourceProjects = [
+    {
+      title: 'Vibha',
+      tagline: 'GitHub repository',
+      year: '2026',
+      url: 'https://github.com/kalyan-dasari/Vibha',
+    },
+    {
+      title: 'Ghost Feature Hunter',
+      tagline: 'GitHub repository',
+      year: '2026',
+      url: 'https://github.com/kalyan-dasari/ghost-feature-hunter',
+    },
+    {
+      title: 'AI Job Hunt',
+      tagline: 'GitHub repository',
+      year: '2026',
+      url: 'https://github.com/kalyan-dasari/ai-job-hunt',
+    },
+    {
+      title: 'Shipment ETA AI',
+      tagline: 'GitHub repository',
+      year: '2026',
+      url: 'https://github.com/kalyan-dasari/Shipment-ETA-AI',
+    },
+  ];
 
   const academicProjects = [
     {
@@ -145,11 +184,119 @@ export function ProjectsPage() {
           </p>
         </div>
 
-        {/* Academic Projects */}
+        {/* Open-Source & Recent Contributions */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1 }}
+          className="mb-20"
+        >
+          <div className="mb-8">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-blue-50 text-blue-700 rounded-full text-xs font-semibold mb-3">
+              <Github className="w-3.5 h-3.5" />
+              Open Source & Community
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900">
+              Open-Source & Recent Contributions
+            </h2>
+            <p className="mt-2 text-base sm:text-lg text-gray-600 max-w-3xl leading-relaxed">
+              Alongside my professional work, I actively build independent projects, contribute to collaborative repositories, and explore ideas that solve practical problems. I also enjoy collaborating with early-stage startups and contributing to products as they evolve.
+            </p>
+          </div>
+
+          {/* GitHub Activity Highlight */}
+          <div className="relative overflow-hidden bg-gradient-to-br from-gray-900 via-gray-800 to-slate-900 rounded-3xl p-6 sm:p-8 lg:p-10 shadow-xl border border-gray-800 mb-10 text-white">
+            <div className="absolute -top-16 -right-16 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div className="absolute -bottom-16 -left-16 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div className="relative grid md:grid-cols-12 gap-8 items-center">
+              {/* Stat */}
+              <div className="md:col-span-4 border-b md:border-b-0 md:border-r border-gray-700/60 pb-6 md:pb-0 md:pr-8">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-500/15 border border-emerald-500/30 rounded-full text-xs font-semibold text-emerald-400 mb-3">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                  GitHub Activity
+                </div>
+                <div className="text-4xl sm:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-sky-400 tracking-tight">
+                  5,000+
+                </div>
+                <p className="text-lg font-bold text-white mt-1">
+                  GitHub Contributions
+                </p>
+                <p className="text-xs text-gray-400 mt-1">
+                  2026 · Year-to-date
+                </p>
+              </div>
+
+              {/* Building Beyond Individual Projects */}
+              <div className="md:col-span-8 flex flex-col justify-center">
+                <div className="inline-flex items-center gap-2 text-base font-bold text-white mb-2">
+                  <GitPullRequest className="w-4 h-4 text-blue-400" />
+                  Building Beyond Individual Projects
+                </div>
+                <p className="text-sm sm:text-base text-gray-300 leading-relaxed">
+                  Collaborating with early-stage startups, contributing to shared codebases, participating in engineering workflows, and helping turn product ideas into working software.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Recent GitHub Work Cards */}
+          <div>
+            <div className="flex items-center justify-between mb-6">
+              <div className="flex items-center gap-2.5">
+                <h3 className="text-xl font-bold text-gray-900">Recent GitHub Work</h3>
+                <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-700 border border-gray-200">
+                  2026
+                </span>
+              </div>
+            </div>
+
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {openSourceProjects.map((repo) => (
+                <div
+                  key={repo.title}
+                  className="group bg-white rounded-2xl p-6 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border border-gray-100 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="w-10 h-10 rounded-xl bg-gray-100 group-hover:bg-blue-50 text-gray-700 group-hover:text-blue-600 transition-colors flex items-center justify-center">
+                        <Github className="w-5 h-5" />
+                      </div>
+                      <span className="text-[11px] font-semibold text-gray-500 bg-gray-50 px-2 py-0.5 rounded-md border border-gray-100">
+                        {repo.year}
+                      </span>
+                    </div>
+
+                    <h4 className="text-lg font-bold text-gray-900 group-hover:text-blue-600 transition-colors leading-tight">
+                      {repo.title}
+                    </h4>
+                    <p className="text-xs text-gray-500 font-medium mt-1">
+                      {repo.tagline}
+                    </p>
+                  </div>
+
+                  <div className="mt-6 pt-4 border-t border-gray-100">
+                    <a
+                      href={repo.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:text-blue-800 transition-colors group-hover:gap-2"
+                    >
+                      <span>View repository</span>
+                      <ArrowRight className="w-3.5 h-3.5 transition-transform" />
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Academic Projects */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
         >
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-8">
             <div>
