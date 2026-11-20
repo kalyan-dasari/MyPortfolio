@@ -14,6 +14,7 @@ import {
   ChevronUp,
   Rocket,
   GitPullRequest,
+  GitCommit,
 } from 'lucide-react';
 import Billreminder from '@/assets/Bill_reminder.png'; 
 import College_portal from '@/assets/College_portal.png'; 
@@ -30,25 +31,37 @@ export function ProjectsPage() {
   const openSourceProjects = [
     {
       title: 'Vibha',
-      tagline: 'GitHub repository',
+      tagline: 'Desktop AI Assistant',
+      description:
+        'A lightweight Windows AI assistant with a floating interface, instant screen capture, and support for multiple AI providers. Built with privacy-focused, bring-your-own-API-key functionality.',
+      tags: ['Electron', 'React', 'TypeScript', 'AI Integration'],
       year: '2026',
       url: 'https://github.com/kalyan-dasari/Vibha',
     },
     {
       title: 'Ghost Feature Hunter',
-      tagline: 'GitHub repository',
+      tagline: 'Code Verification Toolkit',
+      description:
+        'An open-source toolkit for AI coding agents that investigates whether application features are actually implemented and connected correctly across frontend, backend, APIs, databases, and tests.',
+      tags: ['Python', 'AI Agent Skills', 'Code Analysis', 'Testing'],
       year: '2026',
       url: 'https://github.com/kalyan-dasari/ghost-feature-hunter',
     },
     {
-      title: 'AI Job Hunt',
-      tagline: 'GitHub repository',
+      title: 'JobPilot AI',
+      tagline: 'Job Discovery Platform',
+      description:
+        'An open-source job discovery and application assistant that collects opportunities from company career pages and public ATS platforms, matches them with candidate profiles, and helps track applications.',
+      tags: ['Full Stack', 'Node.js', 'SQLite', 'Web Automation'],
       year: '2026',
       url: 'https://github.com/kalyan-dasari/ai-job-hunt',
     },
     {
       title: 'Shipment ETA AI',
-      tagline: 'GitHub repository',
+      tagline: 'Predictive Analytics',
+      description:
+        'A machine learning system that predicts shipment arrival times, estimates delivery delays, and identifies operational risks across maritime supply chains through an interactive analytics dashboard.',
+      tags: ['Python', 'Machine Learning', 'Scikit-learn', 'Streamlit'],
       year: '2026',
       url: 'https://github.com/kalyan-dasari/Shipment-ETA-AI',
     },
@@ -205,39 +218,37 @@ export function ProjectsPage() {
           </div>
 
           {/* GitHub Activity Highlight */}
-          <div className="relative overflow-hidden bg-gradient-to-br from-gray-900 via-gray-800 to-slate-900 rounded-3xl p-6 sm:p-8 lg:p-10 shadow-xl border border-gray-800 mb-10 text-white">
-            <div className="absolute -top-16 -right-16 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
-            <div className="absolute -bottom-16 -left-16 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
-
-            <div className="relative grid md:grid-cols-12 gap-8 items-center">
-              {/* Stat */}
-              <div className="md:col-span-4 border-b md:border-b-0 md:border-r border-gray-700/60 pb-6 md:pb-0 md:pr-8">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-500/15 border border-emerald-500/30 rounded-full text-xs font-semibold text-emerald-400 mb-3">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                  GitHub Activity
-                </div>
-                <div className="text-4xl sm:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-sky-400 tracking-tight">
-                  5,000+
-                </div>
-                <p className="text-lg font-bold text-white mt-1">
-                  GitHub Contributions
-                </p>
-                <p className="text-xs text-gray-400 mt-1">
-                  2026 · Year-to-date
-                </p>
+          <div className="relative overflow-hidden bg-gradient-to-br from-gray-900 via-gray-800 to-slate-900 rounded-3xl p-6 sm:p-8 shadow-xl border border-gray-800 mb-10 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+            <div className="flex items-center gap-4">
+              <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center flex-shrink-0">
+                <GitCommit className="w-7 h-7" />
               </div>
-
-              {/* Building Beyond Individual Projects */}
-              <div className="md:col-span-8 flex flex-col justify-center">
-                <div className="inline-flex items-center gap-2 text-base font-bold text-white mb-2">
-                  <GitPullRequest className="w-4 h-4 text-blue-400" />
-                  Building Beyond Individual Projects
+              <div>
+                <div className="flex items-baseline gap-2">
+                  <span className="text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-sky-400">
+                    5,000+
+                  </span>
+                  <span className="text-lg sm:text-xl font-bold text-white">
+                    GitHub Contributions
+                  </span>
                 </div>
-                <p className="text-sm sm:text-base text-gray-300 leading-relaxed">
-                  Collaborating with early-stage startups, contributing to shared codebases, participating in engineering workflows, and helping turn product ideas into working software.
+                <p className="text-xs sm:text-sm text-gray-400 mt-0.5 flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                  2026 · Year-to-date active open-source activity
                 </p>
               </div>
             </div>
+
+            <a
+              href="https://github.com/kalyan-dasari"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/10 hover:bg-white/15 text-white text-xs sm:text-sm font-semibold rounded-xl border border-white/15 transition-all hover:scale-105 active:scale-95 w-fit"
+            >
+              <Github className="w-4 h-4" />
+              <span>Visit GitHub Profile</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
           </div>
 
           {/* Recent GitHub Work Cards */}
@@ -262,7 +273,7 @@ export function ProjectsPage() {
                       <div className="w-10 h-10 rounded-xl bg-gray-100 group-hover:bg-blue-50 text-gray-700 group-hover:text-blue-600 transition-colors flex items-center justify-center">
                         <Github className="w-5 h-5" />
                       </div>
-                      <span className="text-[11px] font-semibold text-gray-500 bg-gray-50 px-2 py-0.5 rounded-md border border-gray-100">
+                      <span className="text-[11px] font-semibold text-gray-500 bg-gray-50 px-2.5 py-0.5 rounded-full border border-gray-100">
                         {repo.year}
                       </span>
                     </div>
@@ -270,9 +281,24 @@ export function ProjectsPage() {
                     <h4 className="text-lg font-bold text-gray-900 group-hover:text-blue-600 transition-colors leading-tight">
                       {repo.title}
                     </h4>
-                    <p className="text-xs text-gray-500 font-medium mt-1">
+                    <p className="text-xs font-semibold text-blue-600 mt-1">
                       {repo.tagline}
                     </p>
+
+                    <p className="mt-3 text-xs sm:text-sm text-gray-600 leading-relaxed line-clamp-3">
+                      {repo.description}
+                    </p>
+
+                    <div className="mt-4 flex flex-wrap gap-1.5">
+                      {repo.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="px-2 py-0.5 bg-gray-100 text-gray-700 text-[11px] rounded-md font-medium"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
                   </div>
 
                   <div className="mt-6 pt-4 border-t border-gray-100">
@@ -288,6 +314,21 @@ export function ProjectsPage() {
                   </div>
                 </div>
               ))}
+            </div>
+
+            {/* Building Beyond Individual Projects */}
+            <div className="mt-8 bg-gradient-to-r from-blue-50/70 via-indigo-50/50 to-purple-50/70 border border-blue-100/80 rounded-2xl p-6 sm:p-7 flex flex-col sm:flex-row items-start sm:items-center gap-4 shadow-xs">
+              <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 text-white flex items-center justify-center flex-shrink-0 shadow-xs">
+                <GitPullRequest className="w-5 h-5" />
+              </div>
+              <div className="flex-1">
+                <h4 className="text-base font-bold text-gray-900 mb-1">
+                  Building Beyond Individual Projects
+                </h4>
+                <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
+                  Beyond independent projects, I enjoy collaborating with early-stage startups and contributing to shared codebases. My experience includes taking ownership of features, participating in code reviews, improving existing implementations, supporting deployments, and working with teams to turn product ideas into reliable software.
+                </p>
+              </div>
             </div>
           </div>
         </motion.div>
