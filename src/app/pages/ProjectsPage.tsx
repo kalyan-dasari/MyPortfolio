@@ -13,7 +13,6 @@ import {
   ChevronDown,
   ChevronUp,
   Rocket,
-  GitPullRequest,
   GitCommit,
 } from 'lucide-react';
 import Billreminder from '@/assets/Bill_reminder.png'; 
