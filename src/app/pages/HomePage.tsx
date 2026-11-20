@@ -13,13 +13,19 @@ export function HomePage() {
     professional: {
       name: 'Dasari Kalyan',
       role: 'Full-Stack Developer',
-      bio: 'I’m a CSE (AIML) graduate with interests in full-stack development and AI. I explore new tools, frameworks, and modern web technologies to build practical solutions. I enjoy working on real-world projects that blend functionality with clean design. Always learning, improving, and staying updated with the fast-moving tech ecosystem.',
+      bio: [
+        "I'm a Full-Stack Developer who enjoys turning ideas into practical, production-ready products. I work across frontend and backend development, building applications, designing APIs, integrating databases, and delivering features that solve real-world problems.",
+        "I've contributed to startup products, independently built and deployed applications, and worked with technologies like React, JavaScript, Python, FastAPI, Flask, and SQL/NoSQL databases.",
+        "I believe in learning by building, taking ownership of what I create, and continuously improving through real-world engineering challenges.",
+      ],
       image: formalPic,
     },
     personal: {
       name: 'Dasari Kalyan',
       role: 'Explorer',
-      bio: 'I’m someone who loves exploring new technologies and creative ideas. In my free time, I experiment with novel writing, storytelling, and video editing. I enjoy learning different perspectives and turning them into something meaningful. Curiosity drives me, and creativity keeps me balanced.',
+      bio: [
+        'I’m someone who loves exploring new technologies and creative ideas. In my free time, I experiment with novel writing, storytelling, and video editing. I enjoy learning different perspectives and turning them into something meaningful. Curiosity drives me, and creativity keeps me balanced.',
+      ],
       image: originPic,
     },
   };
@@ -73,9 +79,13 @@ export function HomePage() {
                       {currentProfile.role}
                     </p>
                   </div>
-                  <p className="text-lg text-gray-600 leading-relaxed">
-                    {currentProfile.bio}
-                  </p>
+                  <div className="space-y-3">
+                    {currentProfile.bio.map((paragraph, index) => (
+                      <p key={index} className="text-base sm:text-lg text-gray-600 leading-relaxed">
+                        {paragraph}
+                      </p>
+                    ))}
+                  </div>
                 </div>
               </motion.div>
             </>
@@ -100,9 +110,13 @@ export function HomePage() {
                       {currentProfile.role}
                     </p>
                   </div>
-                  <p className="text-lg text-gray-600 leading-relaxed">
-                    {currentProfile.bio}
-                  </p>
+                  <div className="space-y-3">
+                    {currentProfile.bio.map((paragraph, index) => (
+                      <p key={index} className="text-base sm:text-lg text-gray-600 leading-relaxed">
+                        {paragraph}
+                      </p>
+                    ))}
+                  </div>
                 </div>
               </motion.div>
 
