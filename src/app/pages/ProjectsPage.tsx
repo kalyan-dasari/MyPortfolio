@@ -213,7 +213,7 @@ export function ProjectsPage() {
               Open-Source & Recent Contributions
             </h2>
             <p className="mt-2 text-base sm:text-lg text-gray-600 max-w-3xl leading-relaxed">
-              Alongside my professional work, I actively build independent projects, contribute to collaborative repositories, and explore ideas that solve practical problems. I also enjoy collaborating with early-stage startups and contributing to products as they evolve.
+              Beyond independent projects, I enjoy collaborating with early-stage startups and contributing to shared codebases. My experience includes taking ownership of features, participating in code reviews, improving existing implementations, supporting deployments, and working with teams to turn product ideas into reliable software.
             </p>
           </div>
 
