@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Sparkles } from 'lucide-react';
+import { Menu, X, Star } from 'lucide-react';
 import { useState } from 'react';
 
 export function Navbar() {
@@ -35,25 +35,24 @@ export function Navbar() {
 
               if (isOther) {
                 return (
-                  <div key={item.path} className="relative group">
-                    {/* Glowing animated aura to catch the eye */}
-                    <span className="absolute -inset-1 bg-gradient-to-r from-blue-600 via-indigo-500 to-purple-600 rounded-full blur-sm opacity-60 group-hover:opacity-100 transition duration-500 animate-pulse pointer-events-none" />
-
-                    <Link
-                      to={item.path}
-                      className={`relative inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 shadow-md shadow-indigo-500/25 hover:shadow-indigo-500/40 hover:scale-105 active:scale-95 transition-all duration-300 ${
+                  <Link
+                    key={item.path}
+                    to={item.path}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-medium transition-all duration-200 hover:scale-[1.03] active:scale-95 ${
+                      current
+                        ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-white font-semibold shadow-xs ring-2 ring-amber-400/50 ring-offset-1'
+                        : 'bg-amber-50/90 hover:bg-amber-100 text-amber-900 border border-amber-200/90 hover:border-amber-300'
+                    }`}
+                  >
+                    <Star
+                      className={`w-3.5 h-3.5 transition-colors ${
                         current
-                          ? 'ring-2 ring-indigo-600 ring-offset-2 ring-offset-white'
-                          : ''
+                          ? 'text-white fill-white'
+                          : 'text-amber-500 fill-amber-400'
                       }`}
-                    >
-                      <Sparkles className="w-3.5 h-3.5 text-amber-300 animate-pulse" />
-                      <span>{item.label}</span>
-                      <span className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-white/20 text-white backdrop-blur-sm">
-                        Featured
-                      </span>
-                    </Link>
-                  </div>
+                    />
+                    <span>{item.label}</span>
+                  </Link>
                 );
               }
 
@@ -95,23 +94,24 @@ export function Navbar() {
 
               if (isOther) {
                 return (
-                  <div key={item.path} className="py-1">
+                  <div key={item.path} className="py-0.5">
                     <Link
                       to={item.path}
                       onClick={() => setIsOpen(false)}
-                      className={`relative flex items-center justify-between px-4 py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 shadow-md shadow-indigo-500/25 transition-all duration-200 ${
+                      className={`flex items-center gap-2.5 px-4 py-2.5 rounded-xl transition-all duration-200 ${
                         current
-                          ? 'ring-2 ring-indigo-600 ring-offset-2'
-                          : ''
+                          ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-white font-semibold shadow-xs'
+                          : 'bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200/80 font-medium'
                       }`}
                     >
-                      <div className="flex items-center gap-2">
-                        <Sparkles className="w-4 h-4 text-amber-300 animate-pulse" />
-                        <span className="text-base">{item.label}</span>
-                      </div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/20 text-white backdrop-blur-sm">
-                        Featured
-                      </span>
+                      <Star
+                        className={`w-4 h-4 ${
+                          current
+                            ? 'text-white fill-white'
+                            : 'text-amber-500 fill-amber-400'
+                        }`}
+                      />
+                      <span className="text-sm">{item.label}</span>
                     </Link>
                   </div>
                 );
