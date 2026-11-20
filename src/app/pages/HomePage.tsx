@@ -14,9 +14,7 @@ export function HomePage() {
       name: 'Dasari Kalyan',
       role: 'Full-Stack Developer',
       bio: [
-        "I'm a Full-Stack Developer who enjoys turning ideas into practical, production-ready products. I work across frontend and backend development, building applications, designing APIs, integrating databases, and delivering features that solve real-world problems.",
-        "I've contributed to startup products, independently built and deployed applications, and worked with technologies like React, JavaScript, Python, FastAPI, Flask, and SQL/NoSQL databases.",
-        "I believe in learning by building, taking ownership of what I create, and continuously improving through real-world engineering challenges.",
+        'I’m a Full-Stack Developer who enjoys building practical products and turning ideas into reality. I love solving problems, exploring new technologies, and creating applications that make a difference. I believe in learning by building, taking ownership, and continuously improving as a developer.',
       ],
       image: formalPic,
     },
