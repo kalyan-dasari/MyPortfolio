@@ -1,7 +1,6 @@
 import { motion } from 'motion/react';
 import { ImageWithFallback } from '../components/figma/ImageWithFallback';
 import {
-  Briefcase,
   Code,
   Heart,
   Layers,
@@ -10,7 +9,6 @@ import {
   Sparkles,
   Target,
   Terminal,
-  User,
 } from 'lucide-react';
 import aboutImage from '@/assets/look.jpeg';
 
@@ -101,14 +99,10 @@ export function AboutPage() {
         {/* Top: Professional Profile */}
         <div className="mb-20">
           <div className="text-center mb-10">
-            <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 px-4 py-1.5 text-sm font-semibold text-blue-700 mb-3">
-              <Briefcase className="w-4 h-4" />
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">
               Professional Profile
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900">
-              Technical Focus & Capabilities
             </h2>
-            <p className="text-gray-600 mt-2 max-w-2xl mx-auto">
+            <p className="text-gray-600 max-w-2xl mx-auto">
               Core strengths in full-stack engineering, product delivery, and applied AI technologies.
             </p>
           </div>
@@ -141,14 +135,10 @@ export function AboutPage() {
         {/* Below: General & Personal Information */}
         <div>
           <div className="text-center mb-10">
-            <div className="inline-flex items-center gap-2 rounded-full bg-purple-50 px-4 py-1.5 text-sm font-semibold text-purple-700 mb-3">
-              <User className="w-4 h-4" />
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">
               General & Personal Information
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900">
-              Background & Personal Journey
             </h2>
-            <p className="text-gray-600 mt-2 max-w-2xl mx-auto">
+            <p className="text-gray-600 max-w-2xl mx-auto">
               A closer look at what drives me, personal interests, and long-term aspirations.
             </p>
           </div>
