@@ -315,21 +315,6 @@ export function ProjectsPage() {
                 </div>
               ))}
             </div>
-
-            {/* Building Beyond Individual Projects */}
-            <div className="mt-8 bg-gradient-to-r from-blue-50/70 via-indigo-50/50 to-purple-50/70 border border-blue-100/80 rounded-2xl p-6 sm:p-7 flex flex-col sm:flex-row items-start sm:items-center gap-4 shadow-xs">
-              <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 text-white flex items-center justify-center flex-shrink-0 shadow-xs">
-                <GitPullRequest className="w-5 h-5" />
-              </div>
-              <div className="flex-1">
-                <h4 className="text-base font-bold text-gray-900 mb-1">
-                  Building Beyond Individual Projects
-                </h4>
-                <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
-                  Beyond independent projects, I enjoy collaborating with early-stage startups and contributing to shared codebases. My experience includes taking ownership of features, participating in code reviews, improving existing implementations, supporting deployments, and working with teams to turn product ideas into reliable software.
-                </p>
-              </div>
-            </div>
           </div>
         </motion.div>
 
