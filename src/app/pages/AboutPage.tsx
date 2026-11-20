@@ -1,10 +1,48 @@
 import { motion } from 'motion/react';
 import { ImageWithFallback } from '../components/figma/ImageWithFallback';
-import { Code, Heart, Lightbulb, Target } from 'lucide-react';
-import aboutImage from '@/assets/look.jpeg'; 
+import {
+  Briefcase,
+  Code,
+  Heart,
+  Layers,
+  Lightbulb,
+  Rocket,
+  Sparkles,
+  Target,
+  Terminal,
+  User,
+} from 'lucide-react';
+import aboutImage from '@/assets/look.jpeg';
 
 export function AboutPage() {
-  const sections = [
+  const professionalSections = [
+    {
+      icon: Layers,
+      title: 'Full-Stack Development',
+      content:
+        'Building end-to-end applications using React, JavaScript, Python, FastAPI, Flask, REST APIs, and databases.',
+    },
+    {
+      icon: Rocket,
+      title: 'Product Engineering & Ownership',
+      content:
+        'Taking features from idea to implementation, handling frontend and backend work, solving real-world problems, and contributing to production-ready products.',
+    },
+    {
+      icon: Sparkles,
+      title: 'AI & Practical Innovation',
+      content:
+        'Exploring AI/ML, LLM integrations, and ways to bring intelligent features into useful applications.',
+    },
+    {
+      icon: Terminal,
+      title: 'Tools & Technologies',
+      content:
+        'Python, React.js, FastAPI, Flask, JavaScript, MySQL, MongoDB, Git, GitHub, and related technologies.',
+    },
+  ];
+
+  const personalSections = [
     {
       icon: Target,
       title: 'Who I Am',
@@ -60,29 +98,84 @@ export function AboutPage() {
           </motion.div>
         </div>
 
-        {/* Sections */}
-        <div className="grid md:grid-cols-2 gap-8">
-          {sections.map((section, index) => (
-            <motion.div
-              key={section.title}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 * index }}
-              className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow duration-300"
-            >
-              <div className="flex items-start space-x-4">
-                <div className="flex-shrink-0">
-                  <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center">
-                    <section.icon className="w-6 h-6 text-white" />
+        {/* Top: Professional Profile */}
+        <div className="mb-20">
+          <div className="text-center mb-10">
+            <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 px-4 py-1.5 text-sm font-semibold text-blue-700 mb-3">
+              <Briefcase className="w-4 h-4" />
+              Professional Profile
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900">
+              Technical Focus & Capabilities
+            </h2>
+            <p className="text-gray-600 mt-2 max-w-2xl mx-auto">
+              Core strengths in full-stack engineering, product delivery, and applied AI technologies.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8">
+            {professionalSections.map((section, index) => (
+              <motion.div
+                key={section.title}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.08 * index }}
+                className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow duration-300"
+              >
+                <div className="flex items-start space-x-4">
+                  <div className="flex-shrink-0">
+                    <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center">
+                      <section.icon className="w-6 h-6 text-white" />
+                    </div>
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="text-xl font-bold text-gray-900 mb-3">{section.title}</h3>
+                    <p className="text-gray-600 leading-relaxed">{section.content}</p>
                   </div>
                 </div>
-                <div className="flex-1">
-                  <h2 className="text-xl font-bold text-gray-900 mb-3">{section.title}</h2>
-                  <p className="text-gray-600 leading-relaxed">{section.content}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+
+        {/* Below: General & Personal Information */}
+        <div>
+          <div className="text-center mb-10">
+            <div className="inline-flex items-center gap-2 rounded-full bg-purple-50 px-4 py-1.5 text-sm font-semibold text-purple-700 mb-3">
+              <User className="w-4 h-4" />
+              General & Personal Information
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900">
+              Background & Personal Journey
+            </h2>
+            <p className="text-gray-600 mt-2 max-w-2xl mx-auto">
+              A closer look at what drives me, personal interests, and long-term aspirations.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8">
+            {personalSections.map((section, index) => (
+              <motion.div
+                key={section.title}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.08 * index }}
+                className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow duration-300"
+              >
+                <div className="flex items-start space-x-4">
+                  <div className="flex-shrink-0">
+                    <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center">
+                      <section.icon className="w-6 h-6 text-white" />
+                    </div>
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="text-xl font-bold text-gray-900 mb-3">{section.title}</h3>
+                    <p className="text-gray-600 leading-relaxed">{section.content}</p>
+                  </div>
                 </div>
-              </div>
-            </motion.div>
-          ))}
+              </motion.div>
+            ))}
+          </div>
         </div>
       </motion.div>
     </div>
