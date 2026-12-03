@@ -22,6 +22,9 @@ export function OtherPage() {
       tagline: 'Earn while you learn',
       description:
         'Student-focused platform connecting young learners with earning opportunities, skill-building resources, and real-world experiences beyond academics.',
+      statusBadge: 'Live · 60+ Active Users',
+      statusType: 'live',
+      highlights: ['Live in Production', '60+ Active Users', 'Real-World Opportunities'],
       image: StudEarn,
       url: 'https://www.studearning.tech/',
       featured: true,
@@ -94,6 +97,9 @@ export function OtherPage() {
       tagline: 'Community beyond the classroom',
       description:
         'Student community platform connecting engineering students through resources, opportunities, discussions, and peer-driven learning beyond the classroom.',
+      statusBadge: 'Expanding · Idea to Development',
+      statusType: 'expanding',
+      highlights: ['Supports Student Initiatives', 'Idea → Development', 'Talent Discovery'],
       image:AfterClass,
       url: 'https://www.after-class.live/',
       featured: true,
@@ -176,10 +182,28 @@ export function OtherPage() {
               <div className="grid md:grid-cols-2 gap-0">
                 {/* Image */}
                 <div className="relative h-64 md:h-auto overflow-hidden">
-                  <div className="absolute top-4 left-4 z-10">
+                  <div className="absolute top-4 left-4 z-10 flex flex-wrap items-center gap-2">
                     <span className="inline-block px-4 py-2 bg-gradient-to-r from-blue-500 to-purple-600 text-white text-sm font-semibold rounded-full shadow-lg">
                       Featured
                     </span>
+                    {project.statusBadge && (
+                      <span
+                        className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-full shadow-lg backdrop-blur-md ${
+                          project.statusType === 'live'
+                            ? 'bg-emerald-500/95 text-white'
+                            : 'bg-amber-500/95 text-white'
+                        }`}
+                      >
+                        <span
+                          className={`w-2 h-2 rounded-full ${
+                            project.statusType === 'live'
+                              ? 'bg-white animate-pulse'
+                              : 'bg-white'
+                          }`}
+                        />
+                        {project.statusBadge}
+                      </span>
+                    )}
                   </div>
                   <ImageWithFallback
                     src={project.image}
@@ -197,6 +221,22 @@ export function OtherPage() {
                     <p className="text-lg text-gray-600 italic">{project.tagline}</p>
                   </div>
                   <p className="text-gray-700 leading-relaxed">{project.description}</p>
+                  {project.highlights && (
+                    <div className="flex flex-wrap gap-2">
+                      {project.highlights.map((item) => (
+                        <span
+                          key={item}
+                          className={`px-3 py-1 rounded-full text-xs font-semibold ${
+                            project.statusType === 'live'
+                              ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                              : 'bg-amber-50 text-amber-800 border border-amber-200'
+                          }`}
+                        >
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                  )}
                   <div>
                     <a
                       href={project.url}
