@@ -1,17 +1,17 @@
 import { motion } from 'motion/react';
 import { ImageWithFallback } from '../components/figma/ImageWithFallback';
 import { ExternalLink } from 'lucide-react';
-import podcast from '@/assets/podcast.jpeg'; 
+import podcast from '@/assets/podcast.jpeg';
 import studio from '@/assets/studio.png';
-import lawWebsite from '@/assets/lawWebsite.png';  
-import AfterClass from '@/assets/AfterClass.png';  
-import QuickGram from '@/assets/QuickGram.png';  
-import Lastminprep from '@/assets/Lastminprep.png';  
-import CareCall from '@/assets/Carecall.png'; 
-import StudEarn from '@/assets/StudEarn.png'; 
-import CaptionFlow from '@/assets/CaptionFlow.jpg'; 
-import DocFlow from '@/assets/DocFlow.png'; 
-import LocalAIVideoCaptionStudio from '@/assets/Local-AI-Video-Caption-Studio.jpg'; 
+import lawWebsite from '@/assets/lawWebsite.png';
+import AfterClass from '@/assets/AfterClass.png';
+import QuickGram from '@/assets/QuickGram.png';
+import Lastminprep from '@/assets/Lastminprep.png';
+import CareCall from '@/assets/Carecall.png';
+import StudEarn from '@/assets/StudEarn.png';
+import CaptionFlow from '@/assets/CaptionFlow.jpg';
+import DocFlow from '@/assets/DocFlow.png';
+import LocalAIVideoCaptionStudio from '@/assets/Local-AI-Video-Caption-Studio.jpg';
 import Openreaders from '@/assets/Openreaders.png';
 
 
@@ -36,7 +36,7 @@ export function OtherPage() {
         'OpenReaders is a community-driven platform to share stories, books, and discover new content across genres.',
       image: Openreaders,
       url: 'https://www.openreaders.me',
-      featured: true,
+      featured: false,
     },
     {
       title: 'Law Students Hub',
@@ -100,7 +100,7 @@ export function OtherPage() {
       statusBadge: 'Expanding · Idea to Development',
       statusType: 'expanding',
       highlights: ['Supports Student Initiatives', 'Idea → Development', 'Talent Discovery'],
-      image:AfterClass,
+      image: AfterClass,
       url: 'https://www.after-class.live/',
       featured: true,
     },
@@ -188,18 +188,16 @@ export function OtherPage() {
                     </span>
                     {project.statusBadge && (
                       <span
-                        className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-full shadow-lg backdrop-blur-md ${
-                          project.statusType === 'live'
+                        className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-full shadow-lg backdrop-blur-md ${project.statusType === 'live'
                             ? 'bg-emerald-500/95 text-white'
                             : 'bg-amber-500/95 text-white'
-                        }`}
+                          }`}
                       >
                         <span
-                          className={`w-2 h-2 rounded-full ${
-                            project.statusType === 'live'
+                          className={`w-2 h-2 rounded-full ${project.statusType === 'live'
                               ? 'bg-white animate-pulse'
                               : 'bg-white'
-                          }`}
+                            }`}
                         />
                         {project.statusBadge}
                       </span>
@@ -226,11 +224,10 @@ export function OtherPage() {
                       {project.highlights.map((item) => (
                         <span
                           key={item}
-                          className={`px-3 py-1 rounded-full text-xs font-semibold ${
-                            project.statusType === 'live'
+                          className={`px-3 py-1 rounded-full text-xs font-semibold ${project.statusType === 'live'
                               ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                               : 'bg-amber-50 text-amber-800 border border-amber-200'
-                          }`}
+                            }`}
                         >
                           {item}
                         </span>
