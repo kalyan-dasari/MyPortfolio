@@ -22,9 +22,9 @@ export function OtherPage() {
       tagline: 'Earn while you learn',
       description:
         'Student-focused platform connecting young learners with earning opportunities, skill-building resources, and real-world experiences beyond academics.',
-      statusBadge: 'Live · 60+ Active Users',
+      statusBadge: 'Live · 110+ Active Users',
       statusType: 'live',
-      highlights: ['Live in Production', '60+ Active Users', 'Real-World Opportunities'],
+      highlights: ['Live in Production', '110+ Active Users', 'Real-World Opportunities'],
       image: StudEarn,
       url: 'https://www.studearning.tech/',
       featured: true,
